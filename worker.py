@@ -8,8 +8,8 @@ worker_config = WorkerConfig(
     handlers=[
         HandlerConfig(
             route="/run",
-            allow_parallel_requests=False,
-            max_queue_time=600.0,
+            allow_parallel_requests=True,
+            max_queue_time=30.0,
             workload_calculator=lambda payload: 100.0,
             benchmark_config=BenchmarkConfig(dataset=[{"warmup": True}], runs=2, concurrency=1),
         )
